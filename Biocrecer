@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biocrecer - Partido Político</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f4fdf4; color: #222; }
+    header { 
+      background: #2e7d32; color: white; padding: 40px; text-align: center; 
+      height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+      position: relative; 
+    }
+    header h1 { font-size: 3em; margin: 0; }
+    header h2 { font-size: 1.5em; margin-top: 10px; }
+
+    /* Botón menú hamburguesa */
+    .menu-btn { position: absolute; top: 20px; right: 20px; cursor: pointer; font-size: 28px; background: none; border: none; color: white; }
+
+    nav { display: none; position: absolute; top: 60px; right: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+    nav a { display: block; padding: 12px 20px; color: #2e7d32; text-decoration: none; font-weight: bold; }
+    nav a:hover { background: #e8f5e9; }
+
+    section { display: none; padding: 40px; max-width: 800px; margin: auto; min-height: 100vh; position: relative; }
+
+    footer { background: #1b5e20; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+
+    /* Botón volver al inicio */
+    #back-btn {
+      position: fixed; /* siempre visible */
+      top: 20px;
+      left: 20px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      display: none; /* solo se muestra en secciones, no en inicio */
+      z-index: 1000;
+    }
+    #back-btn:hover { background: #1b5e20; }
+  </style>
+</head>
+<body>
+
+  <!-- Botón volver al inicio -->
+  <button id="back-btn" onclick="showSection('home')">⬅️ Volver</button>
+
+  <!-- Pantalla inicial -->
+  <header id="home">
+    <button class="menu-btn">☰</button>
+    <h1>🌱 Partido Biocrecer</h1>
+    <h2>Sembramos hoy, crecemos mañana</h2>
+    <p><b>Porque un futuro sano no se negocia: se construye, juntos.</b></p>
+  </header>
+
+  <!-- Menú desplegable -->
+  <nav id="menu">
+    <a href="#" onclick="showSection('ideologia')">Ideología</a>
+    <a href="#" onclick="showSection('cambio')">¿Por qué el cambio?</a>
+    <a href="#" onclick="showSection('propuesta')">Nuestra propuesta</a>
+    <a href="#" onclick="showSection('principios')">Principios</a>
+    <a href="#" onclick="showSection('contacto')">Contacto</a>
+    <a href="#" onclick="showSection('home')">🏠 Inicio</a>
+  </nav>
+
+  <!-- Secciones -->
+  <section id="ideologia">
+    <h2>Ideología</h2>
+    <p><b>Vida en el centro:</b> La política debe cuidar la vida en todas sus formas.</p>
+    <p><b>Justicia verde:</b> Desarrollo justo e inclusivo, sin destruir el ambiente.</p>
+    <p><b>Bioeconomía:</b> Economía circular, solidaria y local.</p>
+    <p><b>Democracia viva:</b> Poder desde abajo, comunidades decidiendo.</p>
+  </section>
+
+  <section id="cambio">
+    <h2>¿Por qué el cambio?</h2>
+    <p>🌍 Porque el planeta grita y la política no escucha.</p>
+    <p>🌱 Porque respirar aire limpio y comer sano deberían ser derechos.</p>
+    <p>❌ El modelo actual contamina y excluye.</p>
+    <p>✅ Es tiempo de una política que cuide la vida.</p>
+  </section>
+
+  <section id="propuesta">
+    <h2>Nuestra Propuesta</h2>
+    <ul>
+      <li>✅ Defender tierra, agua, aire y biodiversidad.</li>
+      <li>✅ Promover alimentación sin venenos y economías locales.</li>
+      <li>✅ Educación ambiental, democracia participativa y justicia social.</li>
+    </ul>
+  </section>
+
+  <section id="principios">
+    <h2>Principios</h2>
+    <ul>
+      <li>🌱 Naturaleza con derechos.</li>
+      <li>⚖️ Justicia ecológica y social.</li>
+      <li>🌾 Soberanía alimentaria.</li>
+      <li>🔋 Energía limpia y accesible.</li>
+      <li>📚 Educación ecológica.</li>
+      <li>🗳️ Democracia participativa.</li>
+    </ul>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p>📞 Teléfono: 3482-304506</p>
+    <p>🌐 Web: Biocrecer.www</p>
+    <p>📧 Email: PartidoBiocrecer@gmail.com</p>
+    <p>📍 Av. Hipólito Yrigoyen 1516, CABA</p>
+  </section>
+
+  <footer>
+    <p><b>Biocrecer - Lista 31</b></p>
+    <p>Presidente: Valentín Pérez | Vicepresidenta: Helena Sandrigo | Consejales: Delfina Espíndola, Agustín Goi</p>
+  </footer>
+
+  <script>
+    // referencias
+    const menuBtn = document.querySelector('.menu-btn');
+    const menu = document.getElementById('menu');
+    const sections = document.querySelectorAll('section, header');
+    const backBtn = document.getElementById('back-btn');
+
+    // abrir/cerrar menú
+    menuBtn.addEventListener('click', () => {
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // mostrar sección seleccionada
+    function showSection(id) {
+      sections.forEach(sec => sec.style.display = 'none');
+      document.getElementById(id).style.display = id === 'home' ? 'flex' : 'block';
+      menu.style.display = 'none'; // cerrar menú
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Mostrar o esconder flecha según la sección
+      backBtn.style.display = id === 'home' ? 'none' : 'block';
+    }
+
+    // inicial: solo portada visible
+    window.onload = () => {
+      sections.forEach(sec => sec.style.display = 'none');
+      document.getElementById('home').style.display = 'flex';
+      backBtn.style.display = 'none';
+    };
+  </script>
+
+</body>
+</html>
